@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun NeonVoidApp() {
     val context = LocalContext.current
-    val preferences = remember { context.getSharedPreferences("neon_void_settings", MODE_PRIVATE) }
+    val preferences = remember { context.getSharedPreferences("neon_void_settings", android.content.Context.MODE_PRIVATE) }
     var page by remember { mutableStateOf("Главная") }
     var chosenTheme by remember { mutableStateOf(preferences.getString("theme", "Liquid Glass") ?: "Liquid Glass") }
     val themes = listOf("Liquid Glass", "Obsidian", "Classic Silver")
