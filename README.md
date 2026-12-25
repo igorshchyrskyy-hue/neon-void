@@ -22,3 +22,7 @@ A regular Android app cannot force the stock HyperOS Launcher to change the rend
 
 ## Installation
 Download `NEON-VOID.apk` on your Android device, open it, and allow installation from this source if Android asks. This is currently a debug prototype, not yet a complete installable HyperOS theme.
+
+## Version troubleshooting
+
+The APK version is verified from the packaged Android manifest before publishing. If Android refuses to update an older CI debug build because its signing key differs, uninstall the previous NEON VOID build first, then install the newly downloaded APK. Always confirm the app's About screen shows the same version as the GitHub Release title.
