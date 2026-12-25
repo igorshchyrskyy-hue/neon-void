@@ -60,7 +60,7 @@ private fun NeonVoidApp() {
                         Text("NEON VOID", color = ink, fontSize = 26.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
                         Text("DARK GLASS EXPERIENCE", color = secondary, fontSize = 10.sp, letterSpacing = 2.sp)
                     }
-                    Text("0.2.0", color = secondary, fontSize = 11.sp)
+                    Text("0.3.0", color = secondary, fontSize = 11.sp)
                 }
                 when (page) {
                     "Главная" -> HomePage(chosenTheme, onThemes = { page = "Темы" }, onWidgets = { page = "Виджеты" })
@@ -69,7 +69,11 @@ private fun NeonVoidApp() {
                     else -> SettingsPage()
                 }
             }
-            NavigationBar(containerColor = Color(0xFF111115), contentColor = ink) {
+            Row(
+                Modifier.fillMaxWidth().background(Color(0xFF111115)).padding(horizontal = 4.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 NavItem("Главная", Icons.Rounded.Home, page == "Главная") { page = "Главная" }
                 NavItem("Темы", Icons.Rounded.Palette, page == "Темы") { page = "Темы" }
                 NavItem("Виджеты", Icons.Rounded.Widgets, page == "Виджеты") { page = "Виджеты" }
@@ -81,17 +85,14 @@ private fun NeonVoidApp() {
 
 @Composable
 private fun NavItem(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
-    NavigationBarItem(
-        selected = selected,
-        onClick = onClick,
-        icon = { Icon(icon, contentDescription = label) },
-        label = { Text(label, fontSize = 10.sp) },
-        colors = NavigationBarItemDefaults.colors(
-            selectedIconColor = ink, selectedTextColor = ink,
-            indicatorColor = Color(0xFF393840),
-            unselectedIconColor = secondary, unselectedTextColor = secondary
-        )
-    )
+    Column(
+        Modifier.weight(1f).clickable(onClick = onClick).padding(vertical = 5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Icon(icon, contentDescription = label, tint = if (selected) ink else secondary)
+        Text(label, color = if (selected) ink else secondary, fontSize = 10.sp)
+    }
 }
 
 @Composable
@@ -192,7 +193,7 @@ private fun SettingsPage() {
     Text("О ПРИЛОЖЕНИИ", color = secondary, fontSize = 11.sp, letterSpacing = 2.sp)
     GlassPanel {
         Text("NEON VOID", color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text("Версия 0.2.0", color = secondary, fontSize = 12.sp)
+        Text("Версия 0.3.0", color = secondary, fontSize = 12.sp)
         Text("Тёмный компаньон оформления для POCO и Xiaomi HyperOS.", color = secondary, fontSize = 12.sp)
     }
     GlassPanel {
