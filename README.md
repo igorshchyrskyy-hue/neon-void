@@ -1,28 +1,24 @@
 # NEON VOID
 
-Dark liquid-glass theme companion for POCO / Xiaomi HyperOS.
+Dark glass companion app for POCO / Xiaomi HyperOS.
 
 ## Download
 
 [![Download APK](https://img.shields.io/badge/Download-NEON--VOID.apk-2ea44f?style=for-the-badge&logo=android)](https://github.com/igorshchyrskyy-hue/neon-void/releases/download/nightly/NEON-VOID.apk)
 
-The button above downloads the latest verified APK. The release is updated only after version, UI, unit-test, lint, compile, and packaged-version checks pass. Check the release title and version before installing.
+Install the latest APK from the nightly release. Confirm the version in Settings → About.
 
-## Prototype
-- Neutral charcoal glass aesthetic with silver edges; no purple glow.
-- Theme selection companion UI.
-- Planned 4x4 classic clock and dark calendar widgets.
-- Planned glass icon pack and folder-size variants.
+## In-app themes (v0.4.0)
+- Liquid Glass: charcoal glass surfaces with silver accents.
+- Obsidian: deep black surfaces with teal accents.
+- Classic Silver: graphite surfaces with bright silver accents.
+- Theme choice applies across the app and is saved on the device between launches.
 
-## Build
-GitHub Actions builds a debug APK on every push to `main` and can be started manually from Actions. Each successful build updates the `nightly` prerelease and stores a versioned workflow artifact for 30 days. The build verifies the version inside the APK itself, not only the Gradle source file.
+## Current scope
+NEON VOID currently previews its own theme styles, clock/calendar layouts, and icon/folder concepts. It does not yet install themes, change icons, or modify the stock HyperOS launcher/system UI. Those require a separately implemented and device-tested HyperOS theme package or supported launcher integration.
 
-## HyperOS compatibility note
-A regular Android app cannot force the stock HyperOS Launcher to change the rendering of every native folder size. Folder glass styling depends on launcher/theme-engine support. This project can supply theme assets, icon resources, wallpapers, and widgets; deeper launcher changes may require a supported theme package or launcher integration.
+## Build and verification
+GitHub Actions runs version, UI, code/lint, APK build, packaged manifest verification, and release publishing jobs. APK version metadata is checked inside the built package before the release is updated.
 
-## Installation
-Download `NEON-VOID.apk` on your Android device, open it, and allow installation from this source if Android asks. This is currently a debug prototype, not yet a complete installable HyperOS theme.
-
-## Version troubleshooting
-
-The APK version is verified from the packaged Android manifest before publishing. If Android refuses to update an older CI debug build because its signing key differs, uninstall the previous NEON VOID build first, then install the newly downloaded APK. Always confirm the app's About screen shows the same version as the GitHub Release title.
+## Installation note
+If Android refuses to update an older CI debug APK, uninstall the old NEON VOID build before installing the new one. Debug APKs from different GitHub runners may be signed with different temporary debug keys.
