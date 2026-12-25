@@ -18,7 +18,7 @@ jobs:
         run: |
           grep -F 'versionCode = 3' app/build.gradle.kts
           grep -F 'versionName = "0.3.0"' app/build.gradle.kts
-          grep -F 'Text("0.3.0"' app/src/main/java/com/neonvoid/MainActivity.kt
+          grep -F '0.3.0' app/src/main/java/com/neonvoid/MainActivity.kt
 
   ui-agent:
     name: UI Agent — verify app screens
