@@ -16,9 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check version metadata
         run: |
-          grep -F 'versionCode = 2' app/build.gradle.kts
-          grep -F 'versionName = "0.2.0"' app/build.gradle.kts
-          grep -F 'Text("0.2.0"' app/src/main/java/com/neonvoid/MainActivity.kt
+          grep -F 'versionCode = 3' app/build.gradle.kts
+          grep -F 'versionName = "0.3.0"' app/build.gradle.kts
+          grep -F 'Text("0.3.0"' app/src/main/java/com/neonvoid/MainActivity.kt
 
   ui-agent:
     name: UI Agent — verify app screens
@@ -66,11 +66,16 @@ jobs:
         run: gradle assembleDebug
       - name: Verify APK exists and is non-empty
         run: test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Verify packaged Android version
+        run: |
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
+          test -n "$AAPT"
+          "$AAPT" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -F "package: name='com.neonvoid' versionCode='3' versionName='0.3.0'"
       - name: Prepare APK
         run: cp app/build/outputs/apk/debug/app-debug.apk NEON-VOID.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: neon-void-v0.2.0-debug-apk
+          name: neon-void-v0.3.0-debug-apk
           path: NEON-VOID.apk
           if-no-files-found: error
           retention-days: 30
@@ -83,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: neon-void-v0.2.0-debug-apk
+          name: neon-void-v0.3.0-debug-apk
       - name: Publish latest APK to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -92,7 +97,7 @@ jobs:
             gh release upload nightly NEON-VOID.apk --clobber
           else
             gh release create nightly NEON-VOID.apk \
-              --title "NEON VOID 0.2.0 — latest APK" \
-              --notes "Version 0.2.0 development APK. Verified by version, UI, and code checks. Not yet a production HyperOS theme package." \
+              --title "NEON VOID 0.3.0 — latest APK" \
+              --notes "Version 0.3.0 development APK. Verified by version, UI, and code checks. Not yet a production HyperOS theme package." \
               --prerelease
           fi
