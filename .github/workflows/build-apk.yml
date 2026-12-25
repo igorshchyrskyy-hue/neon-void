@@ -1,12 +1,57 @@
 name: Build NEON VOID APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
 permissions:
   contents: write
+
 jobs:
-  build:
+  version-agent:
+    name: Version Agent — verify APK version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version metadata
+        run: |
+          grep -F 'versionCode = 2' app/build.gradle.kts
+          grep -F 'versionName = "0.2.0"' app/build.gradle.kts
+          grep -F 'Text("0.2.0"' app/src/main/java/com/neonvoid/MainActivity.kt
+
+  ui-agent:
+    name: UI Agent — verify app screens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check navigation and scrollable screens
+        run: |
+          FILE=app/src/main/java/com/neonvoid/MainActivity.kt
+          grep -F 'verticalScroll(rememberScrollState())' "$FILE"
+          grep -F 'NavItem("Главная"' "$FILE"
+          grep -F 'NavItem("Темы"' "$FILE"
+          grep -F 'NavItem("Виджеты"' "$FILE"
+          grep -F 'NavItem("Настройки"' "$FILE"
+
+  code-agent:
+    name: Code Agent — compile, tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+      - name: Run unit tests and Android lint
+        run: gradle testDebugUnitTest lintDebug
+
+  build-agent:
+    name: Build Agent — create APK
+    needs: [version-agent, ui-agent, code-agent]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,14 +64,26 @@ jobs:
           gradle-version: "8.13"
       - name: Build debug APK
         run: gradle assembleDebug
+      - name: Verify APK exists and is non-empty
+        run: test -s app/build/outputs/apk/debug/app-debug.apk
       - name: Prepare APK
         run: cp app/build/outputs/apk/debug/app-debug.apk NEON-VOID.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: neon-void-debug-apk
+          name: neon-void-v0.2.0-debug-apk
           path: NEON-VOID.apk
           if-no-files-found: error
           retention-days: 30
+
+  release-agent:
+    name: Release Agent — publish verified APK
+    needs: [build-agent]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: neon-void-v0.2.0-debug-apk
       - name: Publish latest APK to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,7 +92,7 @@ jobs:
             gh release upload nightly NEON-VOID.apk --clobber
           else
             gh release create nightly NEON-VOID.apk \
-              --title "NEON VOID — latest APK" \
-              --notes "Latest automatically built debug APK for testing. This is a development build, not a production HyperOS theme package." \
+              --title "NEON VOID 0.2.0 — latest APK" \
+              --notes "Version 0.2.0 development APK. Verified by version, UI, and code checks. Not yet a production HyperOS theme package." \
               --prerelease
           fi
