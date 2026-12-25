@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +19,23 @@ jobs:
           gradle-version: "8.13"
       - name: Build debug APK
         run: gradle assembleDebug
+      - name: Prepare APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk NEON-VOID.apk
       - uses: actions/upload-artifact@v4
         with:
           name: neon-void-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NEON-VOID.apk
           if-no-files-found: error
+          retention-days: 30
+      - name: Publish latest APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release upload nightly NEON-VOID.apk --clobber
+          else
+            gh release create nightly NEON-VOID.apk \
+              --title "NEON VOID — latest APK" \
+              --notes "Latest automatically built debug APK for testing. This is a development build, not a production HyperOS theme package." \
+              --prerelease
+          fi
