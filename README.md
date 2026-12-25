@@ -6,7 +6,7 @@ Dark liquid-glass theme companion for POCO / Xiaomi HyperOS.
 
 [![Download APK](https://img.shields.io/badge/Download-NEON--VOID.apk-2ea44f?style=for-the-badge&logo=android)](https://github.com/igorshchyrskyy-hue/neon-void/releases/download/nightly/NEON-VOID.apk)
 
-The button above downloads the latest APK produced by GitHub Actions. If the first build has not finished yet, open [Actions](https://github.com/igorshchyrskyy-hue/neon-void/actions) and wait for the build to complete.
+The button above downloads the latest verified APK. The release is updated only after version, UI, unit-test, lint, compile, and packaged-version checks pass. Check the release title and version before installing.
 
 ## Prototype
 - Neutral charcoal glass aesthetic with silver edges; no purple glow.
@@ -15,7 +15,7 @@ The button above downloads the latest APK produced by GitHub Actions. If the fir
 - Planned glass icon pack and folder-size variants.
 
 ## Build
-GitHub Actions builds a debug APK on every push to `main` and can be started manually from Actions. Each successful build updates the `nightly` prerelease and stores a workflow artifact for 30 days.
+GitHub Actions builds a debug APK on every push to `main` and can be started manually from Actions. Each successful build updates the `nightly` prerelease and stores a versioned workflow artifact for 30 days. The build verifies the version inside the APK itself, not only the Gradle source file.
 
 ## HyperOS compatibility note
 A regular Android app cannot force the stock HyperOS Launcher to change the rendering of every native folder size. Folder glass styling depends on launcher/theme-engine support. This project can supply theme assets, icon resources, wallpapers, and widgets; deeper launcher changes may require a supported theme package or launcher integration.
