@@ -86,7 +86,7 @@ private fun NeonVoidApp() {
 @Composable
 private fun NavItem(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.weight(1f).clickable(onClick = onClick).padding(vertical = 5.dp),
+        Modifier.width(88.dp).clickable(onClick = onClick).padding(vertical = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
